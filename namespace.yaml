@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nginx
+  labels:
+    environment: production
+    team: devops
+  annotations:
+    description: "Namespace for Nginx applications"

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: nginx-daemonset
+  namespace: nginx
+  labels:
+    app: nginx
+    environment: production
+  annotations:
+    description: "Nginx DaemonSet"
+    owner: "devops-team"
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        app: nginx
+        tier: frontend
+        environment: production
+      annotations:
+        description: "Nginx DaemonSet pod"
+    spec:
+      containers:
+        - name: nginx-container
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+              name: http
+              protocol: TCP
