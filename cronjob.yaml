@@ -1,4 +1,3 @@
-
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -13,7 +12,7 @@ metadata:
     owner: "devops-team"
 spec:
   schedule: "*/5 * * * *"
-  concurrencyPolicy: Allow
+  concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 2
   startingDeadlineSeconds: 100
@@ -39,4 +38,25 @@ spec:
           containers:
             - name: cronjob-container
               image: busybox:latest
-              command: ["sh", "-c", "echo CronJob Started; date; echo CronJob Completed"]
+              command:
+                - sh
+                - -c
+                - >
+                  echo "Backup Started" &&
+                  mkdir -p /backups /demo-data &&
+                  cp -r /demo-data/. /backups/ &&
+                  echo "Backup Completed"
+              volumeMounts:
+                - name: data-volume
+                  mountPath: /demo-data
+                - name: backup-volume
+                  mountPath: /backups
+          volumes:
+            - name: data-volume
+              hostPath:
+                path: /demo-data
+                type: DirectoryOrCreate
+            - name: backup-volume
+              hostPath:
+                path: /backups
+                type: DirectoryOrCreate
