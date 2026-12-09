@@ -483,3 +483,72 @@ kubectl get pv
 
 # Storage Classes
 kubectl get sc
+
+# Create Job
+kubectl apply -f job.yaml
+
+# Get Jobs
+kubectl get jobs -n <namespace>
+
+# Describe Job
+kubectl describe job <job-name> -n <namespace>
+
+# Get Job Pods
+kubectl get pods -n <namespace>
+
+# View Job Logs
+kubectl logs job/<job-name> -n <namespace>
+
+# Delete Job
+kubectl delete job <job-name> -n <namespace>
+
+# Get Job YAML
+kubectl get job <job-name> -n <namespace> -o yaml
+
+# Watch Jobs
+kubectl get jobs -n <namespace> -w
+
+# Create Job Imperatively
+kubectl create job <job-name> --image=busybox -- sh -c "echo Hello Kubernetes"
+
+# Suspend Job
+kubectl patch job <job-name> -n <namespace> -p '{"spec":{"suspend":true}}'
+
+# Resume Job
+kubectl patch job <job-name> -n <namespace> -p '{"spec":{"suspend":false}}'
+
+# Create CronJob
+kubectl apply -f cronjob.yaml
+
+# Get CronJobs
+kubectl get cronjobs -n <namespace>
+
+# Short Form
+kubectl get cj -n <namespace>
+
+# Describe CronJob
+kubectl describe cronjob <cronjob-name> -n <namespace>
+
+# Delete CronJob
+kubectl delete cronjob <cronjob-name> -n <namespace>
+
+# Get CronJob YAML
+kubectl get cronjob <cronjob-name> -n <namespace> -o yaml
+
+# View Jobs Created by CronJob
+kubectl get jobs -n <namespace>
+
+# Suspend CronJob
+kubectl patch cronjob <cronjob-name> -n <namespace> -p '{"spec":{"suspend":true}}'
+
+# Resume CronJob
+kubectl patch cronjob <cronjob-name> -n <namespace> -p '{"spec":{"suspend":false}}'
+
+# Manually Trigger CronJob
+kubectl create job manual-job --from=cronjob/<cronjob-name> -n <namespace>
+
+# Watch CronJob
+kubectl get cronjobs -n <namespace> -w
+
+# View CronJob Logs
+kubectl logs job/<job-name> -n <namespace>

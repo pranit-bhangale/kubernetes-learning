@@ -1,0 +1,42 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nginx-cronjob
+  namespace: nginx
+  labels:
+    app: nginx
+    type: cronjob
+    environment: production
+  annotations:
+    description: "Nginx CronJob example"
+    owner: "devops-team"
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Allow
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 2
+  startingDeadlineSeconds: 100
+  jobTemplate:
+    metadata:
+      labels:
+        app: nginx
+        type: cronjob
+        environment: production
+      annotations:
+        description: "CronJob generated Job"
+    spec:
+      backoffLimit: 3
+      template:
+        metadata:
+          labels:
+            app: nginx
+            type: cronjob
+          annotations:
+            description: "CronJob Pod"
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: cronjob-container
+              image: busybox:latest
+              command: ["sh", "-c", "echo CronJob Started; date; echo CronJob Completed"]

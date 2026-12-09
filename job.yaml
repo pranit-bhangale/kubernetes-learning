@@ -1,0 +1,31 @@
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nginx-job
+  namespace: nginx
+  labels:
+    app: nginx
+    type: job
+    environment: production
+  annotations:
+    description: "Nginx Job example"
+    owner: "devops-team"
+spec:
+  completions: 1
+  parallelism: 1
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: nginx
+        type: job
+        environment: production
+      annotations:
+        description: "Job Pod"
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: nginx-job-container
+          image: busybox:latest
+          command: ["sh", "-c", "echo Kubernetes Job Started; sleep 10; echo Job Completed"]
